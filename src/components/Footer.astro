@@ -1,0 +1,16 @@
+---
+const today = new Date();
+import { title } from "../settings/settings.json";
+---
+
+<footer>
+	&copy; {today.getFullYear()}
+	{title}. Built with Astro and TinaCMS.
+</footer>
+<style>
+	footer {
+		padding: 25px;
+		text-align: center;
+		font-size: 0.8rem;
+	}
+</style>

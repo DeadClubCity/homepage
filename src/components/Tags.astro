@@ -1,0 +1,19 @@
+---
+const { tags, all } = Astro.props;
+import { withBase } from "../utils/paths.js";
+---
+
+{all && <h3 class="tag-title">View posts by tag</h3>}
+<div class=`${all && "tags"}`>
+	{
+		tags &&
+			tags.map((tag) => (
+				<>
+					<a class="tag" href={withBase(`tag/${tag}/`)}>
+						#{tag}
+					</a>
+					{` `}
+				</>
+			))
+	}
+</div>

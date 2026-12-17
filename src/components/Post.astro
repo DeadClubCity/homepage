@@ -1,0 +1,29 @@
+---
+const { slug, title, tags, description, date } = Astro.props;
+import { withBase } from "../utils/paths.js";
+---
+
+<li class="post">
+	<a href={withBase(`post/${slug}/`)} class="title">{title}</a>
+	<time datetime={date}>
+		{
+			new Date(date).toLocaleDateString("en-us", {
+				year: "numeric",
+				month: "short",
+				day: "numeric",
+			})
+		}
+	</time>
+	<br />
+	{description && <span class="excerpt">{description}</span>}
+	<div>
+		{
+			tags &&
+				tags.map((tag) => (
+					<a class="tag" href={withBase(`tag/${tag}/`)}>
+						#{tag}
+					</a>
+				))
+		}
+	</div>
+</li>

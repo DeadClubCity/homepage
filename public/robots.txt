@@ -1,0 +1,4 @@
+Sitemap: https://deadclubcity.github.io/homepage/sitemap-index.xml
+
+User-agent: *
+Allow: /

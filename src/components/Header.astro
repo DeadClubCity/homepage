@@ -1,0 +1,23 @@
+---
+import HeaderLink from "./HeaderLink.astro";
+import { title, subtitle } from "../settings/settings.json";
+import { withBase } from "../utils/paths.js";
+---
+
+<header>
+	<div class="header-section">
+		<div class="header-frame">
+			<h1>{title}</h1>
+			<h2>{subtitle}</h2>
+		</div>
+	</div>
+</header>
+<nav class="full">
+	<HeaderLink href={withBase("")}>home</HeaderLink>
+	<HeaderLink href={withBase("posts/")}>posts</HeaderLink>
+</nav>
+<style>
+	h2 {
+		margin: 0.5em 0;
+	}
+</style>
