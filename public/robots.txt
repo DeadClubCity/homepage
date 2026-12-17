@@ -1,4 +1,4 @@
-Sitemap: https://deadclubcity.github.io/homepage/sitemap-index.xml
+Sitemap: https://blog.denisemoritz.de/sitemap-index.xml
 
 User-agent: *
 Allow: /
