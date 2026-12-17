@@ -1,0 +1,60 @@
+---
+import "../style/fonts.css";
+import "../style/global.css";
+import "../style/grid.css";
+
+import { title as SITE_TITLE } from "../settings/settings.json";
+import { withBase } from "../utils/paths.js";
+
+const { title, description, image } = Astro.props;
+---
+
+<head>
+	<!-- Global Metadata -->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<link rel="icon" href={withBase("favicon.ico")} />
+	<meta name="generator" content={Astro.generator} />
+
+	<!-- Primary Meta Tags -->
+	<title>{title}</title>
+	<meta name="title" content={title} />
+	<meta name="description" content={description} />
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={Astro.url} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	{
+		image && (
+			<meta property="og:image" content={new URL(withBase(image), Astro.url)} />
+		)
+	}
+
+	<!-- Twitter -->
+	<meta property="twitter:card" content="summary_large_image" />
+	<meta property="twitter:url" content={Astro.url} />
+	<meta property="twitter:title" content={title} />
+	<meta property="twitter:description" content={description} />
+	<meta name="twitter:creator" content="" />
+	{
+		image && (
+			<meta
+				name="twitter:image"
+				content={new URL(withBase(image), Astro.url)}
+			/>
+		)
+	}
+
+	<!-- RSS Link -->
+	<link
+		rel="alternate"
+		href={withBase("rss.xml")}
+		type="application/rss+xml"
+		title={SITE_TITLE}
+	/>
+
+	<!-- Sitemap -->
+	<link rel="sitemap" href={withBase("sitemap-index.xml")} />
+</head>
