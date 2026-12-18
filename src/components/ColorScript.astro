@@ -11,14 +11,7 @@
 		});
 	}
 
-	function setColorHoverListener() {
-		Array.from(document.querySelectorAll("a, button")).forEach((e) => {
-			e.addEventListener("mouseover", setRandomLinkColor);
-		});
-	}
-
 	(function () {
 		setRandomLinkColor();
-		setColorHoverListener();
 	})();
 </script>
