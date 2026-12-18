@@ -19,6 +19,10 @@
 	--yellow: #e9bc3f;
 }
 
+html {
+	font-feature-settings: "cv01" 2, "calt" 1;
+}
+
 ::selection {
 	background-color: var(--highlight);
 	color: var(--black);
@@ -36,8 +40,14 @@ html,
 body,
 button,
 code {
-	font-family: "iA Writer Mono", monospace;
+	font-family: "Monaspace Neon", monospace;
 }
+
+:is(em, i, cite, dfn, var, blockquote, time) {
+	font-family: "Monaspace Radon", monospace;
+	font-style: normal;
+}
+
 h1,
 strong,
 b {
@@ -203,7 +213,6 @@ blockquote {
 	color: var(--black);
 	padding: 2px 0px 2px 20px;
 	margin: 0px;
-	font-style: italic;
 }
 
 h1 {
@@ -251,7 +260,6 @@ article :not(.article-title) {
 }
 
 time {
-	font-style: italic;
 	color: var(--gray);
 }
 
