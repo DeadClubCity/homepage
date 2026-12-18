@@ -1,16 +1,28 @@
 ---
 const today = new Date();
 import { title } from "../settings/settings.json";
+import { withBase } from "../utils/paths.js";
 ---
 
 <footer>
 	&copy; {today.getFullYear()}
 	{title}. Built with Astro and TinaCMS.
+	<nav aria-label="Rechtliche Informationen">
+		<a href={withBase("impressum/")}>Impressum</a>
+		<a href={withBase("datenschutz/")}>Datenschutz</a>
+	</nav>
 </footer>
 <style>
 	footer {
 		padding: 25px;
 		text-align: center;
 		font-size: 0.8rem;
+	}
+
+	nav {
+		display: flex;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 0.75rem;
 	}
 </style>
