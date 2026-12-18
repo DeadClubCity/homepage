@@ -1,0 +1,92 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ColorScript from "../components/ColorScript.astro";
+import { title } from "../settings/settings.json";
+---
+
+<!doctype html>
+<html lang="de">
+	<BaseHead
+		title={`Datenschutzerklärung | ${title}`}
+		description="Informationen zur Verarbeitung personenbezogener Daten auf dieser Website."
+	/>
+	<body>
+		<Header />
+		<main>
+			<article>
+				<h1>Datenschutzerklärung</h1>
+				<p>
+					<strong>Verantwortlich</strong><br />
+					[Vor- und Nachname / vollständiger Name des Verantwortlichen]<br />
+					[Vollständige Anschrift]<br />
+					E-Mail: [E-Mail-Adresse]
+				</p>
+
+				<h2>Aufruf der Website und Hosting</h2>
+				<p>
+					Diese Website wird als statische Website über GitHub Pages
+					bereitgestellt. Beim Aufruf einer Seite werden technisch erforderliche
+					Daten verarbeitet, damit die Website an Ihr Gerät ausgeliefert und
+					sicher betrieben werden kann. Dazu können insbesondere Ihre IP-Adresse,
+					Zeitpunkt und angeforderte URL, Referrer sowie Angaben zu Browser und
+					Betriebssystem gehören.
+				</p>
+				<p>
+					Anbieter des Hostings ist GitHub, Inc. Die Verarbeitung erfolgt zum
+					Zweck der Bereitstellung und Sicherheit der Website. Rechtsgrundlage:
+					[Rechtsgrundlage und berechtigtes Interesse konkret prüfen und
+					eintragen]. Empfänger: GitHub, Inc. [Speicherdauer sowie mögliche
+					Drittlandübermittlungen anhand der verwendeten GitHub-Vertrags- und
+					Datenschutzunterlagen ergänzen.]
+				</p>
+
+				<h2>Externe Schriftarten</h2>
+				<p>
+					Diese Website lädt Schriftdateien von jsDelivr
+					(<code>cdn.jsdelivr.net</code>). Beim Laden wird eine Verbindung zu
+					diesem Anbieter hergestellt. Dabei werden insbesondere Ihre
+					IP-Adresse sowie technische Verbindungsdaten übermittelt. Zweck ist
+					die Darstellung der Schriftarten. Rechtsgrundlage:
+					[Rechtsgrundlage und Interessenabwägung konkret prüfen und eintragen].
+					[Anbieter, Speicherdauer und mögliche Drittlandübermittlungen anhand
+					der aktuellen Anbieterinformationen ergänzen.]
+				</p>
+
+				<h2>Cookies und Reichweitenmessung</h2>
+				<p>
+					Nach dem derzeitigen Stand des Website-Codes setzen wir keine
+					Analyse- oder Werbedienste ein und verwenden keine optionalen
+					Tracking-Cookies. Falls künftig Analyse, eingebettete Inhalte,
+					Kontaktformulare oder weitere Dienste hinzukommen, muss diese
+					Erklärung aktualisiert werden.
+				</p>
+
+				<h2>Ihre Rechte</h2>
+				<p>
+					Soweit die gesetzlichen Voraussetzungen erfüllt sind, haben Sie das
+					Recht auf Auskunft über Ihre personenbezogenen Daten sowie auf
+					Berichtigung, Löschung, Einschränkung der Verarbeitung und
+					Datenübertragbarkeit. Sie können einer Verarbeitung auf Grundlage
+					berechtigter Interessen aus Gründen widersprechen, die sich aus Ihrer
+					besonderen Situation ergeben. Sie haben außerdem das Recht, sich bei
+					einer Datenschutzaufsichtsbehörde zu beschweren.
+				</p>
+				<p>
+					Zur Ausübung Ihrer Rechte oder bei Fragen zum Datenschutz erreichen
+					Sie uns unter der oben genannten E-Mail-Adresse.
+				</p>
+
+				<p>
+					Bitte vervollständigen und prüfen Sie die Angaben in eckigen Klammern
+					vor der Veröffentlichung. Insbesondere Rechtsgrundlagen,
+					Speicherfristen und mögliche Drittlandübermittlungen hängen von den
+					konkreten Verträgen und Einstellungen der verwendeten Anbieter ab.
+				</p>
+			</article>
+		</main>
+		<Footer />
+		<ColorScript />
+	</body>
+</html>
