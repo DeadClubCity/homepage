@@ -46,6 +46,7 @@ code {
 :is(em, i, cite, dfn, var, blockquote, time) {
 	font-family: "Monaspace Radon", monospace;
 	font-style: normal;
+	font-feature-settings: "cv01" 2, "calt" 1;
 }
 
 h1,
