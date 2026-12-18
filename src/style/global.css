@@ -19,10 +19,6 @@
 	--yellow: #e9bc3f;
 }
 
-html {
-	font-feature-settings: "cv01" 2, "calt" 1;
-}
-
 ::selection {
 	background-color: var(--highlight);
 	color: var(--black);
@@ -41,11 +37,13 @@ body,
 button,
 code {
 	font-family: "Monaspace Neon", monospace;
+	font-feature-settings: "cv01" 2, "calt" 1;
 }
 
 :is(em, i, cite, dfn, var, blockquote, time) {
 	font-family: "Monaspace Radon", monospace;
 	font-style: normal;
+	font-feature-settings: "cv01" 2, "calt" 1;
 }
 
 h1,

@@ -18,6 +18,8 @@ The workflow builds the static site and deploys it to Pages. Posts are published
 
 Use the TinaCMS editor at `https://blog.denisemoritz.de/admin/` to create posts and edit the site title and subtitle. The homepage introduction is in `src/pages/about.md`. Posts are stored as Markdown under `posts/`; uploaded media is stored under `public/assets/`.
 
+Site styles are in `src/style/`. Monaspace webfonts are self-hosted in `public/fonts/`; keep their SIL Open Font License at `public/fonts/OFL.txt`.
+
 To add an image in a post, upload it to `public/assets/` and use a Markdown link such as:
 
 ```md
