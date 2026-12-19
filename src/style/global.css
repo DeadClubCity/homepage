@@ -78,10 +78,6 @@ body.dark-mode {
 	--blue: #8aadf4;
 	--yellow: #eed49f;
 }
-body.dark-mode nav {
-	background: var(--transblack);
-}
-
 .tag-title {
 	font-weight: 400;
 	color: var(--black);
@@ -120,9 +116,6 @@ body.dark-mode nav {
 		background: var(--black);
 		color: var(--white);
 	}
-	body nav {
-		background: var(--transblack);
-	}
 	body code {
 		background-color: var(--moretranswhite);
 	}
@@ -156,19 +149,16 @@ a {
 	text-underline-offset: 0.3ex;
 }
 
-nav {
+.header-nav {
 	position: sticky;
 	top: 0;
 	text-align: center;
-	background: var(--transwhite);
-	-webkit-backdrop-filter: blur(1px);
-	backdrop-filter: blur(1px);
 }
 
-nav a {
+.header-nav a {
 	margin: 25px 0;
 }
-nav a:not(:last-child) {
+.header-nav a:not(:last-child) {
 	padding: 0 12px 0 0;
 }
 
@@ -296,7 +286,7 @@ ul li time {
 }
 
 @media (max-width: 600px) {
-	nav a:not(:last-child) {
+	.header-nav a:not(:last-child) {
 		padding: 0;
 	}
 }
