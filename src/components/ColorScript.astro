@@ -1,8 +1,13 @@
 <script is:inline>
-	let colors = ["#24d05a", "#eb4888", "#10a2f5", "#e9bc3f"];
+	let light_colors = ["#40a02b", "#dd7878", "#04a5e5", "#df8e1d"];
+	let dark_colors = ["#a6da95", "#f0c6c6", "#91d7e3", "#eed49f"];
 
 	function getRandomColor() {
-		return colors[Math.floor(Math.random() * colors.length)];
+    if (document.documentElement.classList.contains("dark")) {
+      return dark_colors[Math.floor(Math.random() * dark_colors.length)];
+    } else {
+      return light_colors[Math.floor(Math.random() * light_colors.length)];
+    }
 	}
 
 	function setRandomLinkColor() {
