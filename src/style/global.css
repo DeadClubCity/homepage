@@ -120,10 +120,10 @@ body.dark-mode {
 		background-color: var(--moretranswhite);
 	}
 	body a {
-		color: var(--white);
+		color: var(--highlight);
 	}
 	body a:visited {
-		color: var(--white);
+		color: var(--highlight);
 	}
 	body .tag,
 	body .tag:visited {
@@ -149,7 +149,7 @@ header {
 
 a,
 a:visited {
-	color: var(--black);
+	color: var(--highlight);
 	text-decoration-thickness: 0.3ex;
 	text-underline-offset: 0.3ex;
 }
