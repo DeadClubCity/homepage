@@ -19,17 +19,10 @@ const tags = getTags(posts);
 <html lang="de">
 	<BaseHead title={title} description={subtitle} />
 	<body>
-		<Header title={title} />
+		<Header profileImage={withBase("assets/IMG_4821.jpeg")} />
 		<main>
 			<div class="homepage-intro">
-				<img
-					class="homepage-profile"
-					src={withBase("assets/IMG_4821.jpeg")}
-					alt="Eine auf einer Decke zusammengerollte schlafende Katze"
-				/>
-				<div class="homepage-about">
-					<About />
-				</div>
+				<About />
 			</div>
 
 			<br />
@@ -58,30 +51,6 @@ const tags = getTags(posts);
 
 <style>
 	.homepage-intro {
-		display: grid;
-		grid-template-columns: 180px 1fr;
-		align-items: center;
-		gap: 2rem;
 		margin-block: 1rem 2rem;
-	}
-
-	.homepage-profile {
-		width: 180px;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		object-fit: cover;
-		object-position: 58% 55%;
-	}
-
-	.homepage-about {
-		min-width: 0;
-	}
-
-	@media (max-width: 600px) {
-		.homepage-intro {
-			grid-template-columns: 1fr;
-			justify-items: center;
-			text-align: center;
-		}
 	}
 </style>
