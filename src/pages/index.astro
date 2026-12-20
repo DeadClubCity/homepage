@@ -6,12 +6,7 @@ import Footer from "../components/Footer.astro";
 import HomePosts from "../components/HomePosts.astro";
 import ColorScript from "../components/ColorScript.astro";
 import Tags from "../components/Tags.astro";
-import {
-	title,
-	subtitle,
-	profileImage,
-	profileImageDescription,
-} from "../settings/settings.json";
+import { title, subtitle } from "../settings/settings.json";
 import { Content as About } from "./about.md";
 import getTags from "../scripts/getTags";
 import { withBase } from "../utils/paths.js";
@@ -24,10 +19,7 @@ const tags = getTags(posts);
 <html lang="de">
 	<BaseHead title={title} description={subtitle} />
 	<body>
-		<Header
-			profileImage={withBase(profileImage)}
-			profileImageDescription={profileImageDescription}
-		/>
+		<Header />
 		<main>
 			<div class="homepage-intro">
 				<About />
