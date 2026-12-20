@@ -3,7 +3,7 @@ const { tags, all } = Astro.props;
 import { withBase } from "../utils/paths.js";
 ---
 
-{all && <h3 class="tag-title">View posts by tag</h3>}
+{all && <h3 class="tag-title">Artikel zum Thema</h3>}
 <div class=`${all && "tags"}`>
 	{
 		tags &&
