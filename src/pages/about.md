@@ -1,2 +1,2 @@
-Welcome to our little corner of the internet. This is where we'll share updates,
-stories, projects, and things we've been enjoying.
+Unsere wilde Mischung an Hobbys, Projekten, Geschichten und Themen, die uns
+gerade bewegen.
