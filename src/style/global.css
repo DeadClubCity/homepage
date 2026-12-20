@@ -149,6 +149,11 @@ a {
 	text-underline-offset: 0.3ex;
 }
 
+a:hover {
+	color: var(--highlight);
+	text-decoration: underline;
+}
+
 .header-nav {
 	position: sticky;
 	top: 0;
