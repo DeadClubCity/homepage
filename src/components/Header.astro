@@ -1,26 +1,21 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
-import { title, subtitle } from "../settings/settings.json";
+import {
+	title,
+	subtitle,
+	profileImage,
+	profileImageDescription,
+} from "../settings/settings.json";
 import { withBase } from "../utils/paths.js";
-
-const { profileImage, profileImageDescription } = Astro.props;
 ---
 
 <header>
-	<div
-		class={profileImage
-			? "header-section header-section-profile"
-			: "header-section"}
-	>
-		{
-			profileImage && (
-				<img
-					class="header-profile"
-					src={profileImage}
-					alt={profileImageDescription}
-				/>
-			)
-		}
+	<div class="header-section header-section-profile">
+		<img
+			class="header-profile"
+			src={withBase(profileImage)}
+			alt={profileImageDescription}
+		/>
 		<div class="header-frame">
 			<h1>{title}</h1>
 			<h2>{subtitle}</h2>
