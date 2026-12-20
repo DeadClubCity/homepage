@@ -2,10 +2,25 @@
 import HeaderLink from "./HeaderLink.astro";
 import { title, subtitle } from "../settings/settings.json";
 import { withBase } from "../utils/paths.js";
+
+const { profileImage, profileImageDescription } = Astro.props;
 ---
 
 <header>
-	<div class="header-section">
+	<div
+		class={profileImage
+			? "header-section header-section-profile"
+			: "header-section"}
+	>
+		{
+			profileImage && (
+				<img
+					class="header-profile"
+					src={profileImage}
+					alt={profileImageDescription}
+				/>
+			)
+		}
 		<div class="header-frame">
 			<h1>{title}</h1>
 			<h2>{subtitle}</h2>
@@ -19,5 +34,25 @@ import { withBase } from "../utils/paths.js";
 <style>
 	h2 {
 		margin: 0.5em 0;
+	}
+
+	.header-section-profile {
+		gap: 1.5rem;
+	}
+
+	.header-profile {
+		width: clamp(5rem, 18vw, 8rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		object-fit: cover;
+		object-position: 58% 55%;
+		flex: 0 0 auto;
+	}
+
+	@media (max-width: 600px) {
+		.header-section-profile {
+			flex-direction: column;
+			gap: 0.75rem;
+		}
 	}
 </style>
