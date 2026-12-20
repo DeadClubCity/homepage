@@ -153,6 +153,7 @@ a {
 	position: sticky;
 	top: 0;
 	text-align: center;
+	background-color: inherit;
 }
 
 .header-nav a {
