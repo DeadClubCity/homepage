@@ -122,7 +122,11 @@ body.dark-mode {
 	body a {
 		color: var(--white);
 	}
-	body .tag {
+	body a:visited {
+		color: var(--white);
+	}
+	body .tag,
+	body .tag:visited {
 		color: var(--gray);
 	}
 	.tag-title {
@@ -143,7 +147,8 @@ header {
 	position: relative;
 }
 
-a {
+a,
+a:visited {
 	color: var(--black);
 	text-decoration-thickness: 0.3ex;
 	text-underline-offset: 0.3ex;
