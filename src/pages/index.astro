@@ -16,7 +16,7 @@ const tags = getTags(posts);
 ---
 
 <!doctype html>
-<html lang="en-us">
+<html lang="de">
 	<BaseHead title={title} description={subtitle} />
 	<body>
 		<Header title={title} />
@@ -25,7 +25,7 @@ const tags = getTags(posts);
 				<img
 					class="homepage-profile"
 					src={withBase("assets/IMG_4821.jpeg")}
-					alt="A sleeping cat curled up on a blanket"
+					alt="Eine auf einer Decke zusammengerollte schlafende Katze"
 				/>
 				<div class="homepage-about">
 					<About />
@@ -34,13 +34,13 @@ const tags = getTags(posts);
 
 			<br />
 
-			<h3>Recent posts</h3>
+			<h3>Neueste Artikel</h3>
 
 			{
 				posts.length > 0 ? (
 					<HomePosts allPosts={posts} />
 				) : (
-					<p>No posts yet. Add your first post in TinaCMS.</p>
+					<p>Noch keine Artikel. Füge den ersten Artikel in TinaCMS hinzu.</p>
 				)
 			}
 
