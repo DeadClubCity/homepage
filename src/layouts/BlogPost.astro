@@ -15,16 +15,16 @@ let {
 	content: { title, description, added, updated, tags, heroImage },
 } = Astro.props;
 
-added = new Date(added).toLocaleDateString("en-us", {
+added = new Date(added).toLocaleDateString("de-DE", {
 	year: "numeric",
-	month: "short",
+	month: "long",
 	day: "numeric",
 });
 
 if (updated) {
-	updated = new Date(updated).toLocaleDateString("en-us", {
+	updated = new Date(updated).toLocaleDateString("de-DE", {
 		year: "numeric",
-		month: "short",
+		month: "long",
 		day: "numeric",
 	});
 }

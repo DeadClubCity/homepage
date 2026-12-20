@@ -7,9 +7,9 @@ import { withBase } from "../utils/paths.js";
 	<a href={withBase(`post/${slug}/`)} class="title">{title}</a>
 	<time datetime={date}>
 		{
-			new Date(date).toLocaleDateString("en-us", {
+			new Date(date).toLocaleDateString("de-DE", {
 				year: "numeric",
-				month: "short",
+				month: "long",
 				day: "numeric",
 			})
 		}
