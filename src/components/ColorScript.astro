@@ -3,16 +3,19 @@
 	let dark_colors = ["#a6da95", "#f0c6c6", "#91d7e3", "#eed49f"];
 
 	function getRandomColor() {
-		const colors = document.documentElement.classList.contains("dark")
+		const colors = window.matchMedia("(prefers-color-scheme: dark)").matches
 			? dark_colors
 			: light_colors;
 		return colors[Math.floor(Math.random() * colors.length)];
 	}
 
+	function setRandomLinkColor() {
+		Array.from(document.getElementsByTagName("a")).forEach((e) => {
+			e.style.textDecorationColor = getRandomColor();
+		});
+	}
+
 	(function () {
-		document.documentElement.style.setProperty(
-			"--link-hover-color",
-			getRandomColor(),
-		);
+		setRandomLinkColor();
 	})();
 </script>
