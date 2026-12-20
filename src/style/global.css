@@ -120,13 +120,9 @@ body.dark-mode {
 		background-color: var(--moretranswhite);
 	}
 	body a {
-		color: var(--highlight);
+		color: var(--white);
 	}
-	body a:visited {
-		color: var(--highlight);
-	}
-	body .tag,
-	body .tag:visited {
+	body .tag {
 		color: var(--gray);
 	}
 	.tag-title {
@@ -147,15 +143,10 @@ header {
 	position: relative;
 }
 
-a,
-a:visited {
-	color: var(--highlight);
+a {
+	color: var(--black);
 	text-decoration-thickness: 0.3ex;
 	text-underline-offset: 0.3ex;
-}
-
-a:hover {
-	text-decoration-color: var(--link-hover-color, var(--highlight));
 }
 
 .header-nav {
