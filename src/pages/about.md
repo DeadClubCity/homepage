@@ -1,2 +1,2 @@
-Unsere wilde Mischung an Interessen, Projekten, Geschichten und Themen, die uns
+Unsere wilde Mischung an Hobbys, Projekten, Geschichten und Themen, die uns
 gerade bewegen.
