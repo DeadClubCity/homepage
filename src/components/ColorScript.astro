@@ -11,7 +11,9 @@
 
 	function setRandomLinkColor() {
 		Array.from(document.getElementsByTagName("a")).forEach((e) => {
-			e.style.textDecorationColor = getRandomColor();
+			const color = getRandomColor();
+			e.style.textDecorationColor = color;
+			e.style.setProperty("--random-link-color", color);
 		});
 	}
 

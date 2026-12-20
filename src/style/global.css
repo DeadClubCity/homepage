@@ -150,7 +150,7 @@ a {
 }
 
 a:hover {
-	color: var(--highlight);
+	color: var(--random-link-color, var(--highlight));
 	text-decoration: underline;
 }
 
