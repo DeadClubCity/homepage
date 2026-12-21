@@ -1,0 +1,9 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import { Content as About } from "../content/about.md";
+import { title, subtitle } from "../settings/settings.json";
+---
+
+<PageLayout title={title} description={subtitle}>
+	<About />
+</PageLayout>
