@@ -24,7 +24,7 @@ import { withBase } from "../utils/paths.js";
 </header>
 <nav class="header-nav full">
 	<HeaderLink href={withBase("")}>Startseite</HeaderLink>
-	<HeaderLink href={withBase("posts/")}>Artikel</HeaderLink>
+	<HeaderLink href={withBase("posts/")} activePrefix={withBase("post/")}>Artikel</HeaderLink>
 </nav>
 <style>
 	h2 {
