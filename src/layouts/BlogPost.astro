@@ -15,6 +15,24 @@ let {
 	content: { title, description, added, updated, tags, heroImage },
 } = Astro.props;
 
+const sortedPosts = [...posts].sort(
+	(a, b) =>
+		new Date(b.data.updated || b.data.added).valueOf() -
+		new Date(a.data.updated || a.data.added).valueOf(),
+);
+const currentSlug = Astro.props.content.slug;
+const currentIndex = sortedPosts.findIndex(
+	(post) => post.data.slug === currentSlug,
+);
+const newerPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : undefined;
+const olderPost =
+	currentIndex >= 0 && currentIndex < sortedPosts.length - 1
+		? sortedPosts[currentIndex + 1]
+		: undefined;
+const randomPostHrefs = sortedPosts
+	.filter((post) => post.data.slug !== currentSlug)
+	.map((post) => withBase(`post/${post.data.slug}/`));
+
 added = new Date(added).toLocaleDateString("de-DE", {
 	year: "numeric",
 	month: "long",
@@ -58,9 +76,114 @@ if (updated) {
 					<slot />
 				</div>
 			</article>
+			<nav class="post-navigation" aria-label="Artikel-Navigation">
+				{
+					newerPost ? (
+						<a
+							class="post-navigation-newer"
+							href={withBase(`post/${newerPost.data.slug}/`)}
+							rel="prev"
+						>
+							← Neuer
+						</a>
+					) : (
+						<span />
+					)
+				}
+				{
+					randomPostHrefs.length > 0 && (
+						<a
+							class="post-navigation-random"
+							href={randomPostHrefs[0]}
+							data-random-post
+							data-random-hrefs={JSON.stringify(randomPostHrefs)}
+						>
+							Zufällig
+						</a>
+					)
+				}
+				{
+					olderPost ? (
+						<a
+							class="post-navigation-older"
+							href={withBase(`post/${olderPost.data.slug}/`)}
+							rel="next"
+						>
+							Älter →
+						</a>
+					) : (
+						<span />
+					)
+				}
+			</nav>
 		</main>
 		<Tags tags={allTags} all />
 		<Footer />
 		<ColorScript />
 	</body>
 </html>
+
+<script>
+	const randomPostLink =
+		document.querySelector<HTMLAnchorElement>("[data-random-post]");
+
+	randomPostLink?.addEventListener("click", (event) => {
+		if (
+			event.button !== 0 ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey ||
+			event.altKey
+		)
+			return;
+
+		event.preventDefault();
+
+		const hrefs = JSON.parse(
+			randomPostLink.dataset.randomHrefs || "[]",
+		) as string[];
+		if (hrefs.length === 0) return;
+
+		const href = hrefs[Math.floor(Math.random() * hrefs.length)];
+		window.location.assign(href);
+	});
+</script>
+
+<style>
+	.post-navigation {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 2.5rem;
+		text-align: center;
+	}
+
+	.post-navigation-newer {
+		justify-self: start;
+	}
+
+	.post-navigation-random {
+		justify-self: center;
+	}
+
+	.post-navigation-older {
+		justify-self: end;
+	}
+
+	@media (max-width: 600px) {
+		.post-navigation {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.post-navigation-random {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+
+		.post-navigation-newer,
+		.post-navigation-older {
+			grid-row: 2;
+		}
+	}
+</style>
