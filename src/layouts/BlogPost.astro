@@ -124,11 +124,19 @@ if (updated) {
 </html>
 
 <script>
-	const randomPostLink = document.querySelector<HTMLAnchorElement>(
-		"[data-random-post]",
-	);
+	const randomPostLink =
+		document.querySelector<HTMLAnchorElement>("[data-random-post]");
 
 	randomPostLink?.addEventListener("click", (event) => {
+		if (
+			event.button !== 0 ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey ||
+			event.altKey
+		)
+			return;
+
 		event.preventDefault();
 
 		const hrefs = JSON.parse(
