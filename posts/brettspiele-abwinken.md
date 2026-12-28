@@ -2,7 +2,7 @@
 title: Brettspiele bis zum Abwinken
 slug: brettspiele-abwinken
 description: 10x10 Challenge-Stress
-tags: []
+tags: [projekte]
 added: 2026-12-23T07:40:25.138Z
 ---
 
