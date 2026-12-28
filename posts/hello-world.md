@@ -3,7 +3,7 @@ title: 'Hallo, Welt!'
 slug: hello-world
 description: Ein kurzer Einstieg
 tags:
-  - projects
+  - projekte
 added: 2026-12-17T21:51:44.891Z
 ---
 
