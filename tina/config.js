@@ -91,36 +91,36 @@ export default defineConfig({
 						list: true,
 						options: [
 							{
-								value: "technical",
-								label: "Technical",
+								value: "technisches",
+								label: "Technisches",
 							},
 							{
-								value: "advice",
-								label: "Advice",
+								value: "gesundheit",
+								label: "Gesundheit",
 							},
 							{
-								value: "events",
-								label: "Events",
+								value: "ereignisse",
+								label: "Ereignisse",
 							},
 							{
-								value: "learning",
-								label: "Learning",
+								value: "sport",
+								label: "Sport",
 							},
 							{
-								value: "meta",
-								label: "Meta",
+								value: "familie",
+								label: "Familie",
 							},
 							{
-								value: "work",
-								label: "Work",
+								value: "fasten",
+								label: "Fasten",
 							},
 							{
-								value: "personal",
-								label: "Personal",
+								value: "kunst",
+								label: "Kunst",
 							},
 							{
-								value: "projects",
-								label: "Projects",
+								value: "projekte",
+								label: "Projekte",
 							},
 						],
 					},
