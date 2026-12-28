@@ -3,7 +3,8 @@ title: Lebkuchenhaus
 slug: Lebkuchenhaus
 description: Alle Jahre wieder...
 tags:
-  - events
+  - ereignisse
+  - projekte
 added: 2026-12-20T10:27:54.725Z
 ---
 
