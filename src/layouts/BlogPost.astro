@@ -7,13 +7,28 @@ import ColorScript from "../components/ColorScript.astro";
 import Tags from "../components/Tags.astro";
 import getTags from "../scripts/getTags";
 import { withBase } from "../utils/paths.js";
+import { resolveAuthors } from "../utils/authors.js";
 
 const posts = await getCollection("posts");
+const authorEntries = await getCollection("authors");
 const allTags = getTags(posts);
 
 let {
-	content: { title, description, added, updated, tags, heroImage },
+	content: {
+		title,
+		description,
+		added,
+		updated,
+		tags,
+		heroImage,
+		author,
+		coAuthor,
+	},
 } = Astro.props;
+const authors = resolveAuthors(
+	[author, coAuthor].filter(Boolean),
+	authorEntries,
+);
 
 const sortedPosts = [...posts].sort(
 	(a, b) =>
@@ -57,17 +72,45 @@ if (updated) {
 			<article>
 				{
 					heroImage && (
-						<img width={720} height={360} src={withBase(heroImage)} alt="" />
+						<img
+							width={720}
+							height={360}
+							src={withBase(heroImage)}
+							alt=""
+						/>
 					)
 				}
 				<h1 class="article-title">{title}</h1>
 				{
 					updated ? (
 						<span>
-							<time>{added}</time>, aktualisiert am <time>{updated}</time>
+							<time>{added}</time>, aktualisiert am{" "}
+							<time>{updated}</time>
 						</span>
 					) : (
 						<span>{added && <time>{added}</time>}</span>
+					)
+				}
+				{
+					authors.length > 0 && (
+						<div class="author-byline">
+							von{" "}
+							{authors.map((author, index) => (
+								<>
+									{index > 0 &&
+										(index === authors.length - 1
+											? " und "
+											: ", ")}
+									{author.data.website ? (
+										<a href={author.data.website}>
+											{author.data.name}
+										</a>
+									) : (
+										<span>{author.data.name}</span>
+									)}
+								</>
+							))}
+						</div>
 					)
 				}
 				<Tags tags={tags} />
@@ -150,6 +193,10 @@ if (updated) {
 </script>
 
 <style>
+	.author-byline {
+		margin-top: 0.25rem;
+	}
+
 	.post-navigation {
 		display: grid;
 		grid-template-columns: 1fr auto 1fr;

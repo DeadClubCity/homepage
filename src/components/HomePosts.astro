@@ -1,7 +1,10 @@
 ---
 import Post from "../components/Post.astro";
+import { getCollection } from "astro:content";
+import { resolveAuthors } from "../utils/authors.js";
 
 const { allPosts } = Astro.props;
+const authorEntries = await getCollection("authors");
 
 //.sort(() => 0.5 - Math.random()).slice(0, 3);
 
@@ -20,8 +23,32 @@ let posts = allPosts
 			posts.map(
 				({
 					url,
-					data: { description, slug, title, tags, added: date },
-				}) => <Post {url} {description} {date} {slug} {title} {tags} />
+					data: {
+						description,
+						slug,
+						title,
+						tags,
+						added: date,
+						author,
+						coAuthor,
+					},
+				}) => {
+					const authors = resolveAuthors(
+						[author, coAuthor].filter(Boolean),
+						authorEntries,
+					);
+					return (
+						<Post
+							{url}
+							{description}
+							{date}
+							{slug}
+							{title}
+							{tags}
+							authors={authors.map((author) => author.data.name)}
+						/>
+					);
+				},
 			)
 		}
 	</ul>
