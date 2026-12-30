@@ -23,6 +23,59 @@ export default defineConfig({
 	schema: {
 		collections: [
 			{
+				name: "author",
+				label: "Authors",
+				path: "src/authors",
+				format: "json",
+				defaultItem: () => ({
+					name: "New Author",
+					slug: "new-author",
+				}),
+				ui: {
+					filename: {
+						readonly: false,
+						slugify: (values) => {
+							return values?.slug
+								?.toLowerCase()
+								.replace(/ /g, "-");
+						},
+					},
+				},
+				fields: [
+					{
+						name: "name",
+						label: "Name",
+						type: "string",
+						isTitle: true,
+						required: true,
+					},
+					{
+						name: "slug",
+						label: "Slug",
+						type: "string",
+						required: true,
+					},
+					{
+						name: "bio",
+						label: "Bio",
+						type: "string",
+						ui: {
+							component: "textarea",
+						},
+					},
+					{
+						name: "avatar",
+						label: "Avatar",
+						type: "image",
+					},
+					{
+						name: "website",
+						label: "Website",
+						type: "string",
+					},
+				],
+			},
+			{
 				label: "Site Settings",
 				name: "settings",
 				path: "src/settings",
@@ -60,7 +113,9 @@ export default defineConfig({
 					filename: {
 						readonly: false,
 						slugify: (values) => {
-							return values?.slug?.toLowerCase().replace(/ /g, "-");
+							return values?.slug
+								?.toLowerCase()
+								.replace(/ /g, "-");
 						},
 					},
 				},
@@ -123,6 +178,18 @@ export default defineConfig({
 								label: "Projekte",
 							},
 						],
+					},
+					{
+						label: "Authors",
+						name: "author",
+						type: "reference",
+						collections: ["author"],
+					},
+					{
+						label: "Co-author",
+						name: "coAuthor",
+						type: "reference",
+						collections: ["author"],
 					},
 					{
 						label: "Added",
