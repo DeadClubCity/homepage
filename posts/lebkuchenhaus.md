@@ -5,6 +5,8 @@ description: Alle Jahre wieder...
 tags:
   - ereignisse
   - projekte
+author: src/authors/moritz.json
+coAuthor: ''
 added: 2026-12-20T10:27:54.725Z
 ---
 
