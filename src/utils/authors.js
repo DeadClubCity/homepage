@@ -3,7 +3,8 @@ export function normalizeAuthorReference(reference) {
 		.replace(/^src\/authors\//, "")
 		.replace(/\.json$/, "")
 		.split("/")
-		.pop();
+		.pop()
+		.toLowerCase();
 }
 
 export function resolveAuthors(authorReferences, authorEntries) {

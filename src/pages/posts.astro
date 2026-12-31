@@ -5,11 +5,13 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Post from "../components/Post.astro";
 import ColorScript from "../components/ColorScript.astro";
+import { resolveAuthors } from "../utils/authors.js";
 
 import { title, subtitle } from "../settings/settings.json";
 import { withBase } from "../utils/paths.js";
 
 let posts = await getCollection("posts");
+const authorEntries = await getCollection("authors");
 
 posts = posts.sort(
 	(a, b) =>
@@ -31,10 +33,33 @@ posts = posts.sort(
 							{posts.map(
 								({
 									url,
-									data: { description, slug, title, tags, added: date },
-								}) => (
-									<Post {description} {date} {slug} {title} {tags} />
-								),
+									data: {
+										description,
+										slug,
+										title,
+										tags,
+										added: date,
+										author,
+										coAuthor,
+									},
+								}) => {
+									const authors = resolveAuthors(
+										[author, coAuthor].filter(Boolean),
+										authorEntries,
+									);
+									return (
+										<Post
+											{description}
+											{date}
+											{slug}
+											{title}
+											{tags}
+											authors={authors.map(
+												(author) => author.data.name,
+											)}
+										/>
+									);
+								},
 							)}
 						</ul>
 					) : (
