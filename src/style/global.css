@@ -156,7 +156,6 @@ a {
 a:hover {
   color: var(--random-link-color, var(--highlight));
   text-decoration-line: underline;
-  font-weight: bold;
 }
 
 .header-nav {
@@ -205,7 +204,6 @@ ul.tags-list {
 }
 .tag:hover {
   cursor: pointer;
-  font-weight: bold;
 }
 
 textarea {
