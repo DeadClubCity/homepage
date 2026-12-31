@@ -152,6 +152,7 @@ a {
 a:hover {
 	color: var(--random-link-color, var(--highlight));
 	text-decoration: underline;
+	font-weight: bold;
 }
 
 .header-nav {
